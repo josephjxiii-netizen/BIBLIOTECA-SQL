@@ -273,3 +273,5 @@ h1{font-weight:800;letter-spacing:-1.4px}h1 em{font-weight:800}.section-head h2,
 #reference .error-note{border:0;padding-left:0}
 .reference-right{border-left:1px solid #d3e1e4;padding-left:24px}
 @media(max-width:700px){.reference-right{border-left:0;border-top:1px solid #d3e1e4;padding:20px 0 0}}
+
+.module-progress{text-align:center}.module-progress .week-count{justify-content:center;align-items:center}.module-progress .week-count span{line-height:1.1}.module-progress small{text-align:center}
