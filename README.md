@@ -1,4 +1,4 @@
-# Biblioteca SQL · BI en práctica
+# Biblioteca SQL | BI en práctica
 
 Recurso didáctico para explorar y practicar SQL durante siete semanas.
 Incluye 46 retos, favoritos, soluciones de referencia y exportación de respuestas.
