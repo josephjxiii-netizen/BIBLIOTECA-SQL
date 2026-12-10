@@ -275,3 +275,22 @@ h1{font-weight:800;letter-spacing:-1.4px}h1 em{font-weight:800}.section-head h2,
 @media(max-width:700px){.reference-right{border-left:0;border-top:1px solid #d3e1e4;padding:20px 0 0}}
 
 .module-progress{text-align:center}.module-progress .week-count{justify-content:center;align-items:center}.module-progress .week-count span{line-height:1.1}.module-progress small{text-align:center}
+
+/* Essai local: filtres de semaine a gauche des favoris. */
+.library-controls{margin-bottom:18px}
+.week-filter-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 25px;flex-wrap:wrap}
+.week-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.week-filter{background:#e2f2f5;border:1px solid #a9cdd5;color:#315b61;border-radius:7px;padding:8px 12px;font-size:13px;line-height:1.5;white-space:nowrap}
+.week-filter:hover{background:#c8e8ee}.week-filter[aria-pressed=true]{background:#4d99a3;border-color:#4d99a3;color:#fff}
+.week-filter-row #savedFilter{margin:0;font-size:13px;padding:8px 13px;flex:none}
+@media(max-width:1150px){.week-filter-row{gap:12px}.week-filters{gap:7px}.week-filter{padding:7px 10px}}
+@media(max-width:700px){.week-filter-row{align-items:flex-start}.week-filters{flex:1 1 100%}.week-filter{padding:8px 10px}}
+
+/* Repartition des filtres sur la largeur disponible. */
+.week-filter-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.week-filters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding-right:18px;border-right:1px solid #b8cdd2}
+.week-filter{width:100%;padding:8px 5px;text-align:center}
+@media(max-width:1150px){.week-filter-row{gap:12px}.week-filters{gap:6px;padding-right:12px}.week-filter{font-size:12px;padding:8px 3px}}
+@media(max-width:900px) and (min-width:701px){.week-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.week-filter-row{grid-template-columns:minmax(0,1fr) auto}.week-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:430px){.week-filter-row{grid-template-columns:1fr}.week-filters{padding-right:0;border-right:0}.week-filter-row #savedFilter{justify-self:end;border-top:1px solid #b8cdd2}}
