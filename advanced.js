@@ -172,7 +172,7 @@ for (const c of cards) for (const field of ['description','error','challenge','e
 // Advertencias revisadas por ficha: sintaxis, signos y orden de cláusulas.
 const syntaxErrors = {
   "SELECT": "Separa las columnas con comas: SELECT cliente, ventas. No coloques una coma justo antes de FROM y escribe SELECT, no SELEC.",
-  "FROM": "Escribe FROM después de las columnas de SELECT. Separa la base y la tabla con un punto: curso_bi_train.ventas_train; no con una coma.",
+  "FROM": "Escribe FROM después de las columnas de SELECT. Separa la base y la tabla con un punto: biblioteca_sql.ventas_train; no con una coma.",
   "AS": "Coloca AS después de la columna o expresión: ventas AS ingresos_linea. Usa un alias sin espacios o delimítalo con acentos graves: AS `Ingresos por línea`.",
   "LIMIT": "Coloca LIMIT después de ORDER BY y antes del punto y coma final: ORDER BY ventas DESC LIMIT 5. No escribas LIMIT = 5.",
   "WHERE": "Coloca WHERE después de FROM y antes de GROUP BY. Escribe la comparación completa y encierra los textos y fechas entre comillas simples: region = 'East'.",
@@ -193,7 +193,7 @@ const syntaxErrors = {
   "INNER JOIN": "Escribe INNER JOIN tabla alias ON condicion, después de FROM. No separes INNER de JOIN con una coma y no pongas un punto y coma antes de ON.",
   "LEFT JOIN": "Escribe LEFT JOIN tabla alias ON condicion. Cada JOIN debe tener su propia condición ON; coloca WHERE después de completar las uniones.",
   "Claves y relaciones": "En CREATE TABLE, separa las definiciones con comas: id_producto INT, FOREIGN KEY (id_producto) REFERENCES productos(id_producto). Escribe FOREIGN KEY, con ambas palabras, y cierra los paréntesis.",
-  "CREATE DATABASE / USE": "Finaliza CREATE DATABASE con punto y coma antes de USE: CREATE DATABASE IF NOT EXISTS curso_bi_train; USE curso_bi_train; Ejecuta ambas instrucciones como script.",
+  "CREATE DATABASE / USE": "Finaliza CREATE DATABASE con punto y coma antes de USE: CREATE DATABASE IF NOT EXISTS biblioteca_sql; USE biblioteca_sql; Ejecuta ambas instrucciones como script.",
   "CREATE TABLE": "Encierra las columnas entre paréntesis, sepáralas con comas y no dejes una coma antes del cierre. Termina la instrucción con ); y escribe NOT NULL, con ambas palabras.",
   "VARCHAR / DATE / DECIMAL": "Indica la longitud de VARCHAR entre paréntesis: VARCHAR(30). En DECIMAL(16,4), separa precisión y escala con una coma. El tipo DATE se escribe sin longitud.",
   "Comparaciones": "Escribe >= y <= en ese orden; no => ni =<. Usa = para igualdad y <> o != para desigualdad. Encierra los textos y las fechas entre comillas simples.",

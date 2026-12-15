@@ -1,0 +1,70 @@
+BIBLIOTECA SQL | GUIA PARA PREPARAR LOS DATOS
+
+Este recurso puede usarse de forma independiente. No necesitas haber llevado
+un curso. El objetivo es importar train.csv y obtener biblioteca_sql.ventas_train
+para practicar consultas. Conserva los tres archivos en una misma carpeta.
+
+REQUISITOS
+- MySQL Server 8.0 o posterior instalado y en ejecucion. No es un script para
+  PostgreSQL, SQLite, SQL Server ni MariaDB.
+- DBeaver Community, version estable reciente, o un cliente MySQL equivalente.
+- Una cuenta MySQL con permisos para crear una base/tablas, insertar y consultar.
+- train.csv incluido con este recurso. Los controles corresponden a ese archivo;
+  no sirven como resultados esperados para cualquier otro CSV.
+
+1. CONECTAR
+En DBeaver: Nueva conexion > MySQL. Host: localhost si MySQL esta en tu equipo;
+puerto: 3306 salvo que lo hayas cambiado. Usa tu usuario y contrasena MySQL.
+Deja Base de datos vacia. Prueba la conexion, descarga el controlador si se pide
+y finaliza. DBeaver es un cliente: no instala ni inicia el servidor MySQL por ti.
+
+2. CREAR E IMPORTAR
+Abre 00_crear_tabla_para_importar.sql y asocialo a tu conexion. Ejecuta solo el
+bloque A. Actualiza la conexion: biblioteca_sql > Tablas > train_csv.
+Clic derecho > Importar datos > CSV. Selecciona train.csv, UTF-8, separador coma,
+comillas dobles y primera fila con encabezados. Mapea las 18 columnas a la tabla
+existente; no actives opciones de vaciar o reemplazar la tabla.
+Al terminar, ejecuta el bloque B del primer script.
+Esperado: 9800 filas, 4922 pedidos distintos y SUM(Sales) = 2261536.7827.
+El punto del total es el separador decimal SQL, sin separadores de miles.
+
+3. PREPARAR
+Abre 01_preparar_datos.sql. Lee sus comentarios. Trabaja en la misma conexion
+durante toda la preparacion. No ejecutes el archivo completo automaticamente.
+En DBeaver configura confirmacion manual, sin commit al terminar el script
+(SQL Processing > Scripts > Commit type: No commit), y detencion ante errores.
+Los nombres de los menus pueden variar segun idioma y version.
+Ejecuta el bloque A y compara los controles. Solo si coinciden, ejecuta el B.
+Despues ejecuta el C: copia los datos dentro de una transaccion y los comprueba.
+Si los controles coinciden y no hubo errores, selecciona y ejecuta COMMIT;
+por separado en la misma conexion. Si no coinciden, ejecuta ROLLBACK; y revisa.
+CREATE TABLE no se deshace con ROLLBACK; la tabla vacia puede seguir existiendo.
+No cierres la conexion ni cambies de editor/conexion antes de decidir.
+
+4. EMPEZAR A CONSULTAR
+Tras confirmar, prueba:
+SELECT * FROM biblioteca_sql.ventas_train LIMIT 10;
+Las columnas estan en espanol, las fechas son DATE y los 11 codigos postales
+vacios se representan como NULL. Sales/ventas es el importe de cada registro,
+no precio unitario. El CSV no especifica moneda ni contiene costos o cantidades.
+
+SI ALGO FALLA
+- Conexion rechazada: comprueba servidor iniciado, host y puerto.
+- Acceso denegado: revisa usuario, contrasena y permisos con quien administra MySQL.
+- Tabla existente o clave duplicada: detente; puede haber una carga anterior.
+  No vuelvas a importar ni borres tablas para saltarte el error.
+- Fecha invalida: comprueba dia/mes/ano y que usaste el CSV incluido.
+- Diferencias en controles: revisa archivo, columnas y configuracion de importacion.
+- Carga interrumpida: revisa primero que datos quedaron guardados. Una importacion
+  puede haberse confirmado parcialmente; estos scripts no limpian cargas previas.
+
+COMPATIBILIDAD
+Si ya usaste la version anterior con curso_bi_train, tus datos siguen alli.
+Esta version usa biblioteca_sql como entorno independiente y no migra ni borra
+la base anterior. Para usar los nuevos ejemplos, prepara esta nueva base.
+No vuelvas a ejecutar los pasos si biblioteca_sql ya esta correctamente cargada.
+
+REFERENCIAS
+https://dbeaver.com/docs/dbeaver/SQL-Execution/
+https://dbeaver.com/docs/dbeaver/Database-driver-MySQL/
+https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html

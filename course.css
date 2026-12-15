@@ -324,3 +324,7 @@ h1 em,.eyebrow,.week-badge{color:#313c87}.primary{background:#313c87}.primary:ho
 #detail>.dialog-top,#completion>.dialog-top{background:#313c87;color:#fff}#detail>.dialog-top button,#completion>.dialog-top button{color:#fff}#detail>.dialog-top button:focus-visible,#completion>.dialog-top button:focus-visible{outline-color:#fff}
 
 @media(min-width:1101px){.hero-art{margin-right:40px}}
+
+.module-progress .week-count{align-items:baseline}
+
+.library-controls .search input{font-size:13px}

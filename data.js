@@ -1,5 +1,5 @@
 // Contenido del curso. Los ejemplos se ejecutan en MySQL desde DBeaver.
-const TRAIN = 'curso_bi_train.ventas_train';
+const TRAIN = 'biblioteca_sql.ventas_train';
 const PRACTICA = 'practica_ventas';
 const groups = [
   ['all','Toda la biblioteca','01'],['consultar','Consultar datos','02'],
@@ -21,7 +21,7 @@ ficha('FROM','consultar',1,'Cláusula','Indica de qué tabla proviene la informa
 'SELECT columna\nFROM base_de_datos.tabla;',
 `SELECT cliente, region\nFROM ${TRAIN}\nLIMIT 10;`,
 'Confundir la conexión, la base y la tabla. El nombre completo base.tabla evita consultar una tabla de otra base.',
-'Consulta producto y categoria desde la tabla ventas_train de curso_bi_train; muestra ocho filas.',
+'Consulta producto y categoria desde la tabla ventas_train de biblioteca_sql; muestra ocho filas.',
 `SELECT producto, categoria\nFROM ${TRAIN}\nLIMIT 8;`,
 'La tabla contiene columnas listas para las primeras semanas del curso.'),
 ficha('AS','consultar',1,'Palabra clave','Asigna un nombre más claro a una columna del resultado sin renombrar el dato original.',
